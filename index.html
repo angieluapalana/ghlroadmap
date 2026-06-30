@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GHL Masterclass — 4-Day Training Roadmap</title>
+<style>
+  :root{
+    --bg:#f7f7f5; --container:#ffffff; --line:#c4c4c0; --text-main:#1a1a1a; --text-sub:#666;
+    --day-bg:#fff; --day-border:#e3e3df;
+    --beg:#3B82F6; --beg-bg:#eff6ff; --beg-bd:#dbeafe;
+    --int:#8B5CF6; --int-bg:#f5f3ff; --int-bd:#ede9fe;
+    --cap:#10B981; --cap-bg:#ecfdf5; --cap-bd:#d1fae5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text-main);padding:40px 16px 60px;}
+  .wrap{max-width:820px;margin:0 auto;}
+  header{text-align:center;margin-bottom:8px;}
+  header h1{font-size:27px;margin:0 0 8px;}
+  header p{color:var(--text-sub);font-size:14px;max-width:560px;margin:0 auto;}
+  .meta-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px 0 36px;}
+  .meta-pill{font-size:12.5px;font-weight:600;background:#fff;border:1px solid #e3e3df;border-radius:99px;padding:6px 16px;color:#444;}
+  .meta-pill b{color:var(--beg);}
+
+  .day-block{margin-bottom:28px;}
+  .day-head{
+    display:flex;align-items:center;gap:14px;
+    background:#0f0f10;color:#fff;border-radius:12px 12px 0 0;
+    padding:16px 22px;cursor:pointer;
+  }
+  .day-num{
+    width:38px;height:38px;border-radius:50%;background:#fff;color:#0f0f10;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0;
+  }
+  .day-head-text{flex:1;}
+  .day-title{font-size:16px;font-weight:800;}
+  .day-sub{font-size:12px;color:#bbb;margin-top:2px;}
+  .day-hours{font-size:12px;font-weight:700;background:rgba(255,255,255,0.12);padding:4px 12px;border-radius:99px;white-space:nowrap;}
+  .day-chevron{font-size:12px;color:#bbb;transition:transform .2s;margin-left:4px;}
+  .day-block.open .day-chevron{transform:rotate(180deg);}
+
+  .day-body{display:none;background:#fff;border:1px solid var(--day-border);border-top:none;border-radius:0 0 12px 12px;padding:18px;}
+  .day-block.open .day-body{display:block;}
+
+  .mod-row{
+    display:flex;gap:14px;padding:14px;border-radius:10px;margin-bottom:10px;
+    border:1px solid #ececea;cursor:pointer;transition:background .15s;
+  }
+  .mod-row:last-child{margin-bottom:0;}
+  .mod-row:hover{background:#fafafa;}
+  .mod-row.beg{background:var(--beg-bg);border-color:var(--beg-bd);}
+  .mod-row.int{background:var(--int-bg);border-color:var(--int-bd);}
+  .mod-row.cap{background:var(--cap-bg);border-color:var(--cap-bd);}
+
+  .mod-main{flex:1;min-width:0;}
+  .mod-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .mod-title{font-size:14.5px;font-weight:700;}
+  .mod-level{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;padding:2px 8px;border-radius:99px;white-space:nowrap;flex-shrink:0;}
+  .beg .mod-level{background:#dbeafe;color:var(--beg);}
+  .int .mod-level{background:#ede9fe;color:var(--int);}
+  .cap .mod-level{background:#d1fae5;color:var(--cap);}
+  .mod-desc{font-size:12.5px;color:#777;margin-top:3px;line-height:1.5;}
+  .mod-chevron{font-size:11px;color:#aaa;margin-top:3px;transition:transform .2s;flex-shrink:0;}
+  .mod-row.open .mod-chevron{transform:rotate(180deg);}
+
+  .mod-learn{display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(0,0,0,0.08);}
+  .mod-row.open .mod-learn{display:block;}
+  .mod-learn h4{font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;color:#999;margin-bottom:6px;}
+  .mod-learn ul{margin:0;padding-left:18px;}
+  .mod-learn li{font-size:12.5px;line-height:1.65;margin-bottom:2px;color:#333;}
+
+  .day-summary{display:flex;justify-content:flex-end;gap:8px;padding:10px 4px 0;font-size:11.5px;color:#999;}
+
+  .legend{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:36px;padding-top:24px;border-top:1px solid #e0e0dc;}
+  .legend-item{display:flex;align-items:center;gap:7px;font-size:12.5px;color:#555;}
+  .swatch{width:12px;height:12px;border-radius:3px;}
+  .sw-beg{background:var(--beg-bg);border:1px solid var(--beg);}
+  .sw-int{background:var(--int-bg);border:1px solid var(--int);}
+  .sw-cap{background:var(--cap-bg);border:1px solid var(--cap);}
+
+  @media (max-width:480px){
+    header h1{font-size:21px;}
+    .mod-title{font-size:13.5px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GHL Masterclass — 4-Day Training Roadmap</h1>
+    <p>Beginner + Intermediate GoHighLevel training mapped across four 8-hour shifts, day by day, module by module.</p>
+  </header>
+
+  <div class="meta-row">
+    <span class="meta-pill"><b>16</b> Modules</span>
+    <span class="meta-pill"><b>93</b> Lessons</span>
+    <span class="meta-pill"><b>4</b> Training Days</span>
+    <span class="meta-pill"><b>32</b> Hours Total</span>
+  </div>
+
+  <!-- ============ DAY 1 ============ -->
+  <div class="day-block" id="day-1">
+    <div class="day-head" onclick="toggleDay(1)">
+      <div class="day-num">1</div>
+      <div class="day-head-text">
+        <div class="day-title">Day 1 — GHL Foundations</div>
+        <div class="day-sub">Beginner Modules 1–4 · Dashboard, CRM, Pipelines, Automations</div>
+      </div>
+      <div class="day-hours">8 hrs</div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🖥️ What Even IS GoHighLevel?</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">Orientation to the platform — dashboard, sidebar navigation, and account structure.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>How to read the Dashboard as your daily home base</li>
+              <li>Navigating the left sidebar (Contacts, Pipelines, Calendars, Automations, Sites)</li>
+              <li>The difference between the Agency account and individual Sub-Accounts</li>
+              <li>How to safely switch between sub-accounts without mixing up client data</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">👥 Contacts & CRM</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">Keeping track of people — adding, searching, filtering, and importing contacts.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Adding a new contact and tagging them correctly</li>
+              <li>Searching and filtering contacts by tag, date, and source</li>
+              <li>Using Bulk Actions to tag, export, or update multiple contacts at once</li>
+              <li>Building Smart Lists as reusable saved searches</li>
+              <li>Importing a CSV of contacts and matching fields correctly</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🗂️ Pipelines — Tracking Leads Like a Pro</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">Building and managing sales pipelines, stages, and opportunities.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Understanding Stages as the columns of a pipeline</li>
+              <li>What an Opportunity is and how it links to a Contact</li>
+              <li>Creating a new pipeline with custom stages per client</li>
+              <li>Setting close dates and values for pipeline reminders</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">⚙️ Automations — Let GHL Do the Work</div>
+            <span class="mod-level">Beginner · 3h (largest module)</span>
+          </div>
+          <div class="mod-desc">The core engine of GHL — triggers, actions, branching logic, and testing workflows.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Triggers ("IF") vs Actions ("THEN") and how workflows are structured</li>
+              <li>Using Wait Steps to control timing between actions</li>
+              <li>Building If/Else branches for conditional logic</li>
+              <li>Setting Goals to end a workflow early when met</li>
+              <li>Add Tag / Remove Tag actions as a contact-sorting system</li>
+              <li>Sending internal notifications to alert the team (not the contact)</li>
+              <li>Starting from Workflow Templates instead of building from scratch</li>
+              <li>Building the Missed Call Text Back automation — the #1 starter workflow</li>
+              <li>Allow Re-Entry settings and when to use them</li>
+              <li>Reading the Execution Log to audit what happened to each contact</li>
+              <li>Properly testing a workflow in Draft mode before going live</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="day-summary">4 modules · 8 hrs · Beginner Modules 1–4 of 9</div>
+    </div>
+  </div>
+
+  <!-- ============ DAY 2 ============ -->
+  <div class="day-block" id="day-2">
+    <div class="day-head" onclick="toggleDay(2)">
+      <div class="day-num">2</div>
+      <div class="day-head-text">
+        <div class="day-title">Day 2 — Lead Capture & Client Communication</div>
+        <div class="day-sub">Beginner Modules 5–9 · Calendars, Funnels, Email, Reputation, Reporting</div>
+      </div>
+      <div class="day-hours">8 hrs</div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">📆 Calendars & Appointments</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">No more double bookings — calendar creation, syncing, and reminders.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Creating a calendar with duration, availability, and buffer settings</li>
+              <li>Connecting Google/Outlook calendars to avoid double bookings</li>
+              <li>Setting up automated SMS/email appointment reminders</li>
+              <li>Individual calendars vs Round Robin calendars for teams</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">📝 Forms, Funnels & Sites</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">Capturing leads online — forms, funnel vs website logic, and the page builder.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Building a simple form with drag-and-drop fields</li>
+              <li>The difference between a Funnel (one goal) and a Website (multi-purpose)</li>
+              <li>Using the Page Builder to customize templates</li>
+              <li>Connecting a custom domain so the funnel/site looks fully branded</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">✉️ Email Campaigns</div>
+            <span class="mod-level">Beginner · 2h</span>
+          </div>
+          <div class="mod-desc">Sending the right message at the right time — campaigns, audiences, and stats.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Email Campaigns (one-time broadcast) vs Workflow emails</li>
+              <li>Creating your first campaign and choosing a template</li>
+              <li>Selecting the right audience — All Contacts, a Tag, or a Smart List</li>
+              <li>Writing strong Subject Lines and Preview Text</li>
+              <li>Running A/B tests on subject lines, CTAs, or content</li>
+              <li>Reading campaign stats: Open Rate, Click Rate, Unsubscribes</li>
+              <li>Using Custom Values / merge tags like {{contact.first_name}} for personalization</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">⭐ Reputation Management</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">Getting and managing reviews automatically through GHL.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>What Reputation Management is and how automated review requests work</li>
+              <li>Connecting a client's Google Business Profile</li>
+              <li>Sending manual review requests via SMS or email</li>
+              <li>Responding to reviews directly inside GHL</li>
+              <li>Automating review requests after an appointment is marked Complete</li>
+              <li>Reading the Reputation Overview dashboard (star rating, review timeline)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row beg" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">📊 Reporting & Dashboards</div>
+            <span class="mod-level">Beginner · 1.5h</span>
+          </div>
+          <div class="mod-desc">Proving your work pays off — reports, custom dashboards, and ad integrations.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>What lives in the Reporting tab (Appointments, Calls, Conversions)</li>
+              <li>Reading Appointment Reports — bookings, completions, no-shows</li>
+              <li>Reading Conversion Reports to see which sources turn leads into customers</li>
+              <li>Building Custom Dashboards with widgets for the client's command center</li>
+              <li>Exporting reports as CSV for client updates</li>
+              <li>Connecting Google Ads and Facebook Ads for ad spend visibility</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="day-summary">5 modules · 8 hrs · Beginner Modules 5–9 of 9 — Beginner Track Complete ✅</div>
+    </div>
+  </div>
+
+  <!-- ============ DAY 3 ============ -->
+  <div class="day-block" id="day-3">
+    <div class="day-head" onclick="toggleDay(3)">
+      <div class="day-num">3</div>
+      <div class="day-head-text">
+        <div class="day-title">Day 3 — Advanced Logic & AI</div>
+        <div class="day-sub">Intermediate Modules 1–4 · Workflow Logic, Lead Scoring, Conversation AI, Multi-Channel</div>
+      </div>
+      <div class="day-hours">8 hrs</div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🔀 Advanced Workflow Logic</div>
+            <span class="mod-level">Intermediate · 2h</span>
+          </div>
+          <div class="mod-desc">Beyond Send & Wait — nested logic, math operations, and webhooks.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Nesting If/Else steps inside other If/Else steps for complex branching</li>
+              <li>Using Math Operations to add, subtract, or set numeric custom fields</li>
+              <li>Setting up Multiple Triggers pointing to the same workflow logic</li>
+              <li>Sending contact data out via Webhooks to tools like Zapier or Make</li>
+              <li>Using Custom Fields (not just tags) as branching logic triggers</li>
+              <li>Organizing 15+ workflows using Workflow Folders</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">📊 Lead Scoring & Segmentation</div>
+            <span class="mod-level">Intermediate · 1.5h</span>
+          </div>
+          <div class="mod-desc">Knowing who's actually ready to buy through scoring and tagging.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>What Lead Scoring is and how points are assigned to behavior</li>
+              <li>Setting up a Number-type custom field to track score</li>
+              <li>Triggering automations once a score crosses a threshold</li>
+              <li>Building Segments by combining Smart Lists with tags</li>
+              <li>Using simpler Lead Temperature tags as an alternative to full scoring</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🤖 Configuring Conversation AI & Voice AI</div>
+            <span class="mod-level">Intermediate · 2.5h</span>
+          </div>
+          <div class="mod-desc">Setting up, training, and monitoring GHL's AI agents.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Creating an Agent in Agent Studio</li>
+              <li>Building the Knowledge Base from a client's FAQs, pricing, and hours</li>
+              <li>Setting the Agent's tone and personality to match the brand</li>
+              <li>Defining Human Handoff Rules — when AI should step back</li>
+              <li>Configuring Voice AI call scripts (greeting → qualifying → objection handling → close)</li>
+              <li>Testing the Agent using Test Chat / Test Call before going live</li>
+              <li>Monitoring AI conversations weekly to catch where it struggled</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">📡 Multi-Channel Campaign Strategy</div>
+            <span class="mod-level">Intermediate · 2h</span>
+          </div>
+          <div class="mod-desc">Mapping the customer journey across email, SMS, and re-engagement flows.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Mapping the full customer journey: Awareness → Interest → Decision</li>
+              <li>Combining Email + SMS in one sequence instead of relying on one channel</li>
+              <li>Drip campaigns vs Blast campaigns and when to use each</li>
+              <li>Building Re-Engagement campaigns for leads gone cold for 30+ days</li>
+              <li>Planning a Content & Campaign Calendar at least a month ahead</li>
+              <li>Comparing channel performance — email vs SMS response rates</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="day-summary">4 modules · 8 hrs · Intermediate Modules 1–4 of 7</div>
+    </div>
+  </div>
+
+  <!-- ============ DAY 4 ============ -->
+  <div class="day-block" id="day-4">
+    <div class="day-head" onclick="toggleDay(4)">
+      <div class="day-num">4</div>
+      <div class="day-head-text">
+        <div class="day-title">Day 4 — Optimization, Hygiene & ROI</div>
+        <div class="day-sub">Intermediate Modules 5–7 · Funnel Optimization, Account Hygiene, Advanced Reporting + Final Assessment</div>
+      </div>
+      <div class="day-hours">8 hrs</div>
+      <div class="day-chevron">▾</div>
+    </div>
+    <div class="day-body">
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🪜 Funnel Optimization & Conversion Strategy</div>
+            <span class="mod-level">Intermediate · 2h</span>
+          </div>
+          <div class="mod-desc">Turning a working funnel into a high-converting one.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>The One Goal Rule — every funnel page needs exactly one CTA</li>
+              <li>The 3-Second Headline Test for instant clarity</li>
+              <li>A/B testing entire funnel pages, not just emails</li>
+              <li>Reading Funnel Analytics to find where people drop off</li>
+              <li>Shortening forms to reduce friction and boost conversions</li>
+              <li>Running mobile-first design checks before launch</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🔐 Account Hygiene, Permissions & Client Handoffs</div>
+            <span class="mod-level">Intermediate · 2h</span>
+          </div>
+          <div class="mod-desc">Keeping accounts clean, organized, and ready to scale or hand off.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Managing User Roles & Permissions under My Staff</li>
+              <li>Building a consistent Tag Taxonomy with prefixes (src-, status-, etc.)</li>
+              <li>Running periodic Custom Field Audits to remove duplicates/unused fields</li>
+              <li>Using a master Snapshot strategy for multi-client agencies</li>
+              <li>Documenting builds with simple one-page SOPs</li>
+              <li>Following a clean Client Offboarding Checklist when a contract ends</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row int" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">💰 Advanced Reporting — Telling the Full ROI Story</div>
+            <span class="mod-level">Intermediate · 1.5h</span>
+          </div>
+          <div class="mod-desc">Turning raw numbers into a story clients actually understand.</div>
+          <div class="mod-learn">
+            <h4>What You'll Learn</h4>
+            <ul>
+              <li>Calculating Cost Per Lead (CPL) = Ad Spend ÷ Leads Generated</li>
+              <li>Calculating Cost Per Acquisition (CPA) = Ad Spend ÷ Customers</li>
+              <li>Connecting Pipeline Opportunity values to reporting for total revenue tracking</li>
+              <li>Building a Monthly Client Report Template</li>
+              <li>Translating raw data into plain-English recommendations clients understand</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="mod-row cap" onclick="toggleMod(this)">
+        <div class="mod-main">
+          <div class="mod-top">
+            <div class="mod-title">🎓 Final Assessment</div>
+            <span class="mod-level">Capstone · 1.5h</span>
+          </div>
+          <div class="mod-desc">Wrap-up quiz and hands-on practical review to confirm readiness.</div>
+          <div class="mod-learn">
+            <h4>What You'll Do</h4>
+            <ul>
+              <li>Complete the quiz blocks from both Beginner and Intermediate masterclasses</li>
+              <li>Walk through a live sub-account and demonstrate key skills (workflow build, funnel review, reporting)</li>
+              <li>Review any flagged knowledge gaps with the trainer</li>
+              <li>Receive sign-off from the trainer confirming readiness to start live work</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-chevron">▾</div>
+      </div>
+
+      <div class="day-summary">4 blocks · 8 hrs · Intermediate Modules 5–7 of 7 + Capstone — Full Program Complete 🎉</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="swatch sw-beg"></span>Beginner Module</div>
+    <div class="legend-item"><span class="swatch sw-int"></span>Intermediate Module</div>
+    <div class="legend-item"><span class="swatch sw-cap"></span>Capstone / Final Assessment</div>
+  </div>
+</div>
+
+<script>
+  function toggleDay(n){ document.getElementById('day-'+n).classList.toggle('open'); }
+  function toggleMod(el){ el.classList.toggle('open'); }
+  // Open Day 1 by default
+  toggleDay(1);
+</script>
+</body>
+</html>
